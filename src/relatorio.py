@@ -1,4 +1,4 @@
-from src.aluno import ResultadoAvaliacao
+from src.modelos import ResultadoAvaliacao
 
 
 def formatar_relatorio(resultado: ResultadoAvaliacao) -> str:

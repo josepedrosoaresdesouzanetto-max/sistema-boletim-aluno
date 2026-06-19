@@ -1,4 +1,4 @@
-from src.aluno import Aluno, ResultadoAvaliacao
+from src.modelos import Aluno, ResultadoAvaliacao
 
 NOTA_MINIMA = 0.0
 NOTA_MAXIMA = 10.0

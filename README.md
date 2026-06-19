@@ -1,10 +1,14 @@
-# Boletim Academico Python
+﻿# Sistema Boletim Aluno
 
 Sistema academico em Python para avaliar notas, frequencia, media, conceito e situacao final de um aluno pelo terminal.
 
+## Descricao curta para GitHub
+
+Sistema de boletim em Python para avaliar um aluno por execucao, com validacao de notas e frequencia, calculo de media, conceito, situacao final, testes automatizados com unittest e documentacao didatica.
+
 ## Descricao detalhada
 
-O **Boletim Academico Python** e um projeto de estudo criado para praticar fundamentos de Python, organizacao de codigo, validacao de entrada, testes automatizados, Git, GitHub e trabalho com branches.
+O **Sistema Boletim Aluno** e um projeto de estudo criado para praticar fundamentos de Python, organizacao de codigo, validacao de entrada, testes automatizados, Git, GitHub e trabalho com branches.
 
 O sistema roda no terminal, solicita os dados de um unico aluno, valida as informacoes digitadas, calcula a media, define o conceito e apresenta a situacao final do aluno em um relatorio formatado.
 
@@ -71,7 +75,7 @@ Criar um sistema simples, didatico e profissional para avaliar um aluno por exec
 - `dataclasses`
 - `unittest`
 - Git
-- GitHub CLI, quando instalado e autenticado corretamente
+- GitHub
 
 ## Conceitos praticados
 
@@ -91,20 +95,22 @@ Criar um sistema simples, didatico e profissional para avaliar um aluno por exec
 ## Estrutura de pastas
 
 ```text
-boletim-academico-python/
-├── README.md
-├── .gitignore
-├── AGENTS.md
-├── main.py
-├── src/
-│   ├── __init__.py
-│   ├── aluno.py
-│   ├── avaliacao.py
-│   ├── entrada.py
-│   └── relatorio.py
-└── tests/
-    ├── __init__.py
-    └── test_avaliacao.py
+sistema-boletim-aluno/
++-- README.md
++-- .gitignore
++-- AGENTS.md
++-- Aula.py
++-- main.py
++-- src/
+|   +-- __init__.py
+|   +-- aluno.py
+|   +-- modelos.py
+|   +-- avaliacao.py
+|   +-- entrada.py
+|   +-- relatorio.py
++-- tests/
+    +-- __init__.py
+    +-- test_avaliacao.py
 ```
 
 ## Explicacao dos arquivos
@@ -113,9 +119,17 @@ boletim-academico-python/
 
 Arquivo de entrada do sistema. Ele chama as funcoes responsaveis por coletar dados, avaliar o aluno e exibir o relatorio.
 
-### `src/aluno.py`
+### `Aula.py`
+
+Arquivo de compatibilidade para executar o projeto com o nome usado na aula. Ele chama o mesmo fluxo principal de `main.py`.
+
+### `src/modelos.py`
 
 Contem as dataclasses `Aluno` e `ResultadoAvaliacao`, usadas para representar os dados do aluno e o resultado da avaliacao.
+
+### `src/aluno.py`
+
+Mantem compatibilidade com importacoes antigas, redirecionando para `src/modelos.py`.
 
 ### `src/avaliacao.py`
 
@@ -154,10 +168,22 @@ Abra o PowerShell ou o terminal dentro da pasta do projeto e execute:
 python main.py
 ```
 
+Tambem pode funcionar com:
+
+```powershell
+py main.py
+```
+
+Para compatibilidade com a aula:
+
+```powershell
+py Aula.py
+```
+
 Se estiver em outra pasta, entre primeiro no projeto:
 
 ```powershell
-cd boletim-academico-python
+cd sistema-boletim-aluno
 python main.py
 ```
 
@@ -172,7 +198,7 @@ python3 main.py
 Se estiver em outra pasta:
 
 ```bash
-cd boletim-academico-python
+cd sistema-boletim-aluno
 python3 main.py
 ```
 
@@ -262,7 +288,7 @@ Exemplo:
 git push origin main
 ```
 
-Neste projeto, o push so deve ser feito quando a autenticacao do GitHub CLI estiver correta.
+Neste projeto, o push so deve ser feito com autorizacao do usuario. Nao use `--force`, porque isso pode sobrescrever historico no GitHub.
 
 ### Pull Request
 
@@ -279,26 +305,19 @@ git push origin melhoria-validacao
 
 Depois disso, o Pull Request pode ser aberto no GitHub.
 
-## GitHub CLI
+## Como explicar o projeto para o professor
 
-Antes de criar o repositorio remoto, verifique:
+Este projeto recebe os dados de um unico aluno, valida as entradas digitadas, calcula a media entre duas notas e usa regras simples para definir conceito e situacao final.
 
-```bash
-gh --version
-gh auth status
-```
+A melhoria principal foi separar o codigo em partes claras:
 
-A conta correta deve ser:
+- `entrada.py` cuida do que o usuario digita.
+- `avaliacao.py` concentra as regras de negocio.
+- `modelos.py` define os dados do aluno e do resultado.
+- `relatorio.py` monta a saida final.
+- `tests/test_avaliacao.py` prova que as regras principais funcionam.
 
-```text
-josepedrosoaresdesouzanetto-max
-```
-
-Se estiver tudo certo, o comando esperado para criar o repositorio publico e enviar o projeto seria:
-
-```bash
-gh repo create boletim-academico-python --public --description "Sistema academico em Python para avaliar notas, frequencia, media, conceito e situacao final de alunos, com validacao de dados, testes automatizados e documentacao profissional." --source=. --remote=origin --push
-```
+Assim, o sistema continua simples para explicar em aula, mas fica mais organizado, testavel e parecido com um projeto real de portfolio.
 
 ## Possiveis melhorias futuras
 

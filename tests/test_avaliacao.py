@@ -1,6 +1,6 @@
 import unittest
 
-from src.aluno import Aluno
+from src.modelos import Aluno
 from src.avaliacao import (
     CONCEITO_BOM,
     CONCEITO_EXCELENTE,

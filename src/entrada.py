@@ -1,4 +1,4 @@
-from src.aluno import Aluno
+from src.modelos import Aluno
 from src.avaliacao import validar_frequencia, validar_nome, validar_nota
 
 

@@ -54,6 +54,8 @@ python3 -m unittest discover
 
 Nao faca push sem autorizacao explicita do usuario.
 
+Nao use `--force` em comandos Git.
+
 Antes de criar repositorio remoto ou fazer push, confirme:
 
 ```bash
