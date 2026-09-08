@@ -83,4 +83,5 @@ def main():
     exibir_resultado(nome, nota1, nota2, frequencia, media, conceito, situacao)
 
 
-main()
+if __name__ == "__main__":
+    main()
